@@ -1,6 +1,20 @@
 @echo off
 cd /d "%~dp0"
 
+where node >nul 2>&1
+if not %errorlevel%==0 (
+  echo [ERROR] Node.js is not installed. Install it from https://nodejs.org/ and run setup.bat again.
+  pause
+  exit /b 1
+)
+
+where python >nul 2>&1
+if not %errorlevel%==0 (
+  echo [ERROR] Python 3 is not installed. Install it from https://www.python.org/ (check "Add python.exe to PATH") and run setup.bat again.
+  pause
+  exit /b 1
+)
+
 echo [1/3] Checking ViGEmBus driver...
 powershell -NoProfile -Command "if (-not (Get-PnpDevice | Where-Object { $_.FriendlyName -match 'ViGEm|Nefarius Virtual Gamepad' })) { winget install ViGEm.ViGEmBus --accept-package-agreements --accept-source-agreements }"
 

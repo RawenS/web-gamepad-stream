@@ -14,14 +14,8 @@
 
 #### Cómo iniciarlo en 3 pasos
 1. **Requisitos (una sola vez en Windows):**
-   - Tener instalado [Node.js](https://nodejs.org/), [Python 3](https://www.python.org/) y el driver **ViGEmBus** (`winget install ViGEm.ViGEmBus`).
-   - Instalar dependencias:
-     ```powershell
-     npm install
-     python -m venv .venv
-     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-     ```
-   - *(Opcional)* Copiá `cloudflared.exe` en la carpeta del proyecto si querés generar un enlace HTTPS externo automático para tus amigos.
+   - Tener instalado [Node.js](https://nodejs.org/) y [Python 3](https://www.python.org/) (marcando *Add python.exe to PATH*).
+   - Ejecutá `setup.bat` con doble clic (instala `ViGEmBus` si falta, `npm install`, `websockets` y `vgamepad`).
 2. **Arrancar con un clic:** Ejecutá `start-stream.bat`. Se abrirán el servidor, el puente del mando Xbox, el túnel HTTPS (si está `cloudflared`) y la vista de Host en `http://localhost:3456/host`.
 3. **Compartir el juego:**
    - En `/host`, tocá **Compartir juego y audio** → pestaña **Toda la pantalla** (*Entire Screen*) → activá **Compartir también el audio del sistema**.
@@ -65,14 +59,8 @@ La arquitectura se divide en 4 capas desacopladas:
 
 #### Quick Start (3 steps)
 1. **One-time setup on Windows:**
-   - Install [Node.js](https://nodejs.org/), [Python 3](https://www.python.org/), and the **ViGEmBus** driver (`winget install ViGEm.ViGEmBus`).
-   - Install dependencies:
-     ```powershell
-     npm install
-     python -m venv .venv
-     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-     ```
-   - *(Optional)* Place `cloudflared.exe` in the project folder to automatically get an external HTTPS link for friends.
+   - Install [Node.js](https://nodejs.org/) and [Python 3](https://www.python.org/) (check *Add python.exe to PATH*).
+   - Double-click `setup.bat` (installs `ViGEmBus` if missing, `npm install`, `websockets`, and `vgamepad`).
 2. **One-click launch:** Run `start-stream.bat`. It starts the server, the virtual Xbox bridge, the HTTPS tunnel (if `cloudflared` is present), and opens `http://localhost:3456/host`.
 3. **Share the game:**
    - On `/host`, click **Share Game Window & Audio** → **Entire Screen** tab → enable **Also share system audio**.
