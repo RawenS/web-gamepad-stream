@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Game Stream & Xbox Pad</title>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <div id="joinModal" class="modal-backdrop">
+    <form id="joinForm" class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+        <h1 data-i18n="joinTitle" style="margin:0;">Join Game Session</h1>
+        <select class="lang-select" aria-label="Language" style="padding:6px 8px;font-size:0.82rem;">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+      <p data-i18n="joinSubtitle">Enter your name so everyone in the chat and session knows who you are.</p>
+      <div class="field">
+        <label for="nameInput" data-i18n="yourName">Your name</label>
+        <input id="nameInput" type="text" maxlength="24" placeholder="e.g. Alex" data-i18n-placeholder="namePlaceholder" required autofocus />
+      </div>
+      <div class="field">
+        <label for="slotSelect" data-i18n="controllerSlot">Controller slot</label>
+        <select id="slotSelect">
+          <option value="1" data-i18n="pad1Full">Xbox Controller 1</option>
+          <option value="2" data-i18n="pad2Full">Xbox Controller 2</option>
+        </select>
+      </div>
+      <button type="submit" style="width: 100%;" data-i18n="joinBtn">Join &amp; Play</button>
+    </form>
+  </div>
+
+  <div class="app-layout">
+    <main class="stage-column">
+      <header class="topbar">
+        <div class="status-group">
+          <span id="streamStatus" class="badge offline" data-i18n="streamOffline">Stream: Offline</span>
+          <span id="statsBadge" class="badge">-- FPS | -- ms</span>
+          <span id="audioStatusBadge" class="badge" data-i18n="audioWaiting">Audio: Waiting</span>
+          <span id="bridgeStatus" class="badge offline" data-i18n="bridgeOffline">Xbox Bridge: Offline</span>
+          <span id="selfLabel" class="badge" data-i18n="notJoined">Not joined</span>
+        </div>
+        <div class="controls-group">
+          <select class="lang-select" aria-label="Language">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+          <select id="activeSlotSelect" title="Active Xbox Controller">
+            <option value="1" data-i18n="pad1Short">Pad 1</option>
+            <option value="2" data-i18n="pad2Short">Pad 2</option>
+          </select>
+          <button id="togglePadBtn" class="secondary" type="button" data-i18n="hidePad">Hide Xbox Pad</button>
+          <button id="unmuteBtn" class="secondary" type="button" data-i18n="unmuteAudio">Unmute Audio</button>
+          <button id="fullscreenBtn" class="secondary" type="button" data-i18n="fullscreen">Fullscreen</button>
+        </div>
+      </header>
+
+      <section id="videoStage" class="video-stage">
+        <video id="gameVideo" autoplay playsinline muted></video>
+        <audio id="gameAudio" autoplay playsinline></audio>
+        <div id="streamPlaceholder" class="stream-placeholder" data-i18n="waitingHost">
+          Waiting for the host to start sharing the game window...
+        </div>
+
+        <button id="floatingSoundPrompt" class="floating-sound-prompt hidden" type="button" data-i18n="enableSoundBtn">
+          Tap to Enable Game Sound
+        </button>
+
+        <button id="floatingChatBtn" class="floating-chat-btn" type="button" title="Toggle Chat">
+          <span data-i18n="chatBtn">Chat</span>
+          <span id="unreadBadge" class="unread-badge hidden">0</span>
+        </button>
+
+        <div id="floatingChatPopup" class="floating-chat-popup hidden">
+          <div class="floating-chat-header">
+            <span data-i18n="sessionChat">Session Chat</span>
+            <button id="closeFloatingChatBtn" class="secondary" type="button" data-i18n="hideBtn">Hide</button>
+          </div>
+          <div id="floatingChatMessages" class="chat-messages"></div>
+          <form id="floatingChatForm" class="chat-form">
+            <input id="floatingChatInput" type="text" maxlength="500" placeholder="Type a message..." data-i18n-placeholder="typeMessage" autocomplete="off" />
+            <button type="submit" data-i18n="sendBtn">Send</button>
+          </form>
+        </div>
+
+        <div id="xboxOverlay" class="xbox-overlay">
+          <div class="xbox-top-row">
+            <div class="xbox-cluster">
+              <div class="shoulder-row">
+                <button class="xb-btn pill" data-control="LT" type="button">LT</button>
+                <button class="xb-btn pill" data-control="LB" type="button">LB</button>
+              </div>
+            </div>
+            <div class="xbox-cluster">
+              <div class="shoulder-row">
+                <button class="xb-btn pill" data-control="RB" type="button">RB</button>
+                <button class="xb-btn pill" data-control="RT" type="button">RT</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="xbox-bottom-row">
+            <div class="xbox-cluster">
+              <div id="leftStick" class="stick-zone" data-stick="LS">
+                <div class="stick-knob"></div>
+              </div>
+              <div class="dpad-grid">
+                <button class="xb-btn dpad-up" data-control="DPAD_UP" type="button">▲</button>
+                <button class="xb-btn dpad-left" data-control="DPAD_LEFT" type="button">◀</button>
+                <button class="xb-btn dpad-right" data-control="DPAD_RIGHT" type="button">▶</button>
+                <button class="xb-btn dpad-down" data-control="DPAD_DOWN" type="button">▼</button>
+              </div>
+            </div>
+
+            <div class="center-menu-row">
+              <button class="xb-btn small-pill" data-control="BACK" type="button">View</button>
+              <button class="xb-btn small-pill" data-control="START" type="button">Menu</button>
+            </div>
+
+            <div class="xbox-cluster">
+              <div class="face-diamond">
+                <button class="xb-btn xb-y face-y" data-control="Y" type="button">Y</button>
+                <button class="xb-btn xb-x face-x" data-control="X" type="button">X</button>
+                <button class="xb-btn xb-b face-b" data-control="B" type="button">B</button>
+                <button class="xb-btn xb-a face-a" data-control="A" type="button">A</button>
+              </div>
+              <div id="rightStick" class="stick-zone" data-stick="RS">
+                <div class="stick-knob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h2 data-i18n="playersOnline">Players Online</h2>
+        <div id="participantsList" class="participants-list"></div>
+      </div>
+
+      <div id="chatMessages" class="chat-messages"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" maxlength="500" placeholder="Type a message..." data-i18n-placeholder="typeMessage" autocomplete="off" />
+        <button type="submit" data-i18n="sendBtn">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <script src="/i18n.js?v=6"></script>
+  <script src="/xbox-pad.js?v=6"></script>
+  <script src="/client.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Broadcaster — Game Stream</title>
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <div class="host-wrapper">
+    <section class="host-card">
+      <div class="topbar" style="border-radius: 8px;">
+        <div class="status-group">
+          <span id="hostBadge" class="badge offline" data-i18n="hostDisconnected">Host: Disconnected</span>
+          <span id="bridgeBadge" class="badge offline" data-i18n="bridgeOffline">Xbox Bridge: Offline</span>
+          <span id="hostAudioBadge" class="badge" data-i18n="audioIdle">Audio: Idle</span>
+        </div>
+        <div class="controls-group">
+          <select class="lang-select" aria-label="Language">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+          <select id="qualitySelect" title="Stream Profile">
+            <option value="540p" data-i18n="profile540">540p 60fps — Ultra Fast / Bad Internet (2.2 Mbps)</option>
+            <option value="720p" data-i18n="profile720" selected>720p 60fps — Fast / Mobile Recommended (5 Mbps)</option>
+            <option value="1080p" data-i18n="profile1080">1080p 60fps — High (10 Mbps)</option>
+            <option value="1080p_ultra" data-i18n="profile1080Ultra">1080p 60fps — Ultra (18 Mbps)</option>
+          </select>
+          <button id="togglePreviewBtn" class="secondary" type="button" data-i18n="previewOff">Preview: Off (Saves GPU)</button>
+          <button id="shareBtn" type="button" data-i18n="shareBtn">Share Game Window &amp; Audio</button>
+          <button id="stopBtn" class="secondary" type="button" data-i18n="stopBtn" disabled>Stop Sharing</button>
+        </div>
+      </div>
+
+      <div id="hostAudioAlert" class="audio-alert hidden">
+        <strong data-i18n="noAudioTitle">No system audio detected in capture!</strong>
+        <span data-i18n="noAudioBody">Click Stop Sharing, then Share Game Window &amp; Audio -> choose the Entire Screen tab and enable Also share system audio.</span>
+      </div>
+
+      <div id="lanUrlBanner" class="badge" style="align-self: flex-start;"></div>
+
+      <video id="hostPreview" class="host-preview" autoplay playsinline muted></video>
+      <p style="margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.45;" data-i18n="hostTip">
+        For 60 FPS &amp; Low Latency: Put the game in Borderless Windowed mode (not Exclusive Fullscreen), and do NOT minimize this browser window.
+      </p>
+    </section>
+
+    <aside class="sidebar" style="border-radius: 12px; border: 1px solid var(--panel-border); height: auto;">
+      <div class="sidebar-section">
+        <h2 data-i18n="playersOnline">Players Online</h2>
+        <div id="participantsList" class="participants-list"></div>
+      </div>
+
+      <div id="chatMessages" class="chat-messages"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" maxlength="500" placeholder="Reply as Host..." data-i18n-placeholder="replyAsHost" autocomplete="off" />
+        <button type="submit" data-i18n="sendBtn">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <script src="/i18n.js?v=6"></script>
+  <script src="/host.js?v=6"></script>
+</body>
+</html>
