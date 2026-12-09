@@ -6,21 +6,22 @@
 
 ### ¿Qué es y cómo se usa? (Nivel usuario)
 
-**Web Gamepad Stream** te permite jugar en tiempo real cualquier juego que corra en tu PC con Windows desde cualquier navegador (PC o celular), sin que tus amigos tengan que instalar nada.
+**Web Gamepad Stream** te permite jugar en tiempo real cualquier juego que corra en tu PC con Windows desde cualquier navegador (PC o móvil), sin que tus amigos tengan que instalar nada.
 
-- **Mando Xbox en pantalla:** Quien entra por el enlace ve el juego en vivo y tiene los botones y sticks de un mando Xbox en la pantalla (también podés usar atajos de teclado o esconder el mando). Tu teclado y mouse en la PC siguen funcionando normal.
-- **Chat en vivo:** Al entrar te pide un **nombre** para identificarte. Incluye barra lateral de chat y un botón flotante con **contador de mensajes sin leer** para usar el chat en móvil o en pantalla completa.
-- **Selector de idioma (`ES / EN`):** Podés cambiar entre español e inglés en cualquier momento desde la esquina superior.
+- **Mando Xbox en pantalla:** Quien entra por el enlace ve el juego en vivo y tiene los botones y sticks de un mando Xbox en la pantalla (también puedes usar atajos de teclado u ocultar el mando). Tu teclado y ratón en el PC siguen funcionando con normalidad.
+- **Chat en vivo:** Al entrar pide un **nombre** para identificarse. Incluye barra lateral de chat y un botón flotante con **contador de mensajes sin leer** para usar el chat en móvil o en pantalla completa.
+- **Selector de idioma (`ES / EN`):** Puedes cambiar entre español e inglés en cualquier momento desde la esquina superior.
 
 #### Cómo iniciarlo en 3 pasos
 1. **Requisitos (una sola vez en Windows):**
    - Tener instalado [Node.js](https://nodejs.org/) y [Python 3](https://www.python.org/) (marcando *Add python.exe to PATH*).
-   - Ejecutá `setup.bat` con doble clic (instala `ViGEmBus` si falta, `npm install`, `websockets` y `vgamepad`).
-2. **Arrancar con un clic:** Ejecutá `start-stream.bat`. Se abrirán el servidor, el puente del mando Xbox, el túnel HTTPS (si está `cloudflared`) y la vista de Host en `http://localhost:3456/host`.
-3. **Compartir el juego:**
-   - En `/host`, tocá **Compartir juego y audio** → pestaña **Toda la pantalla** (*Entire Screen*) → activá **Compartir también el audio del sistema**.
-   - Poné el juego en **Ventana sin bordes** (*Borderless Windowed*) y **no minimices** la ventana del navegador `/host`.
-   - Si jugás desde tu mismo Wi-Fi, entrá a la URL LAN que aparece en verde (`http://192.168.x.x:3456`). Para amigos fuera de tu red, pasales la URL `https://...trycloudflare.com`.
+   - Ejecuta `setup.bat` con doble clic (instala `ViGEmBus` si falta, `npm install`, `websockets` y `vgamepad`).
+2. **Arrancar con un clic:** Ejecuta `start-stream.bat`. Se abrirán **3 consolas** (el servidor web, el puente del mando Xbox y el túnel de Cloudflare) y tu navegador en `http://localhost:3456/host`.
+3. **Compartir el juego y obtener el enlace:**
+   - En `/host`, pulsa **Compartir juego y audio** → pestaña **Toda la pantalla** (*Entire Screen*) → activa **Compartir también el audio del sistema**.
+   - Pon el juego en **Ventana sin bordes** (*Borderless Windowed*) y **no minimices** la ventana del navegador `/host`.
+   - **¿Dónde está el enlace para tus amigos?** En la consola titulada **`Cloudflare Tunnel (Share HTTPS URL)`** (una de las 3 consolas que se abren). Aparece **al principio del texto**, en una caja con una URL tipo `https://algo.trycloudflare.com`.
+   - Si juegas tú mismo desde tu propio Wi-Fi, entra a la URL LAN que aparece en verde en `/host` (`http://192.168.x.x:3456`) para tener la mínima latencia.
 
 ---
 
@@ -61,11 +62,12 @@ La arquitectura se divide en 4 capas desacopladas:
 1. **One-time setup on Windows:**
    - Install [Node.js](https://nodejs.org/) and [Python 3](https://www.python.org/) (check *Add python.exe to PATH*).
    - Double-click `setup.bat` (installs `ViGEmBus` if missing, `npm install`, `websockets`, and `vgamepad`).
-2. **One-click launch:** Run `start-stream.bat`. It starts the server, the virtual Xbox bridge, the HTTPS tunnel (if `cloudflared` is present), and opens `http://localhost:3456/host`.
-3. **Share the game:**
+2. **One-click launch:** Run `start-stream.bat`. It opens **3 console windows** (web server, virtual Xbox bridge, and Cloudflare tunnel) and opens `http://localhost:3456/host` in your browser.
+3. **Share the game & get the link:**
    - On `/host`, click **Share Game Window & Audio** → **Entire Screen** tab → enable **Also share system audio**.
    - Set your game to **Borderless Windowed** mode and **do not minimize** the `/host` browser window.
-   - On your own Wi-Fi, open the green LAN URL (`http://192.168.x.x:3456`) for ultra-low latency. For remote friends, share the `https://...trycloudflare.com` URL.
+   - **Where is the link for friends?** Look at the **`Cloudflare Tunnel (Share HTTPS URL)`** console window (one of the 3 consoles that open): the `https://....trycloudflare.com` URL is printed **near the top**.
+   - On your own Wi-Fi, open the green LAN URL shown on `/host` (`http://192.168.x.x:3456`) for ultra-low latency.
 
 ---
 
